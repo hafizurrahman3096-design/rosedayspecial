@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 340 30% 6%;
+    --foreground: 340 30% 95%;
+
+    --card: 340 25% 10%;
+    --card-foreground: 340 30% 95%;
+
+    --popover: 340 25% 10%;
+    --popover-foreground: 340 30% 95%;
+
+    --primary: 350 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 40% 15%;
+    --secondary-foreground: 340 30% 90%;
+
+    --muted: 340 20% 14%;
+    --muted-foreground: 340 15% 60%;
+
+    --accent: 35 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 25% 18%;
+    --input: 340 25% 18%;
+    --ring: 350 80% 55%;
+
+    --radius: 1rem;
+
+    /* Custom romantic tokens */
+    --rose: 350 80% 55%;
+    --rose-glow: 350 90% 65%;
+    --rose-deep: 350 70% 35%;
+    --gold: 35 80% 55%;
+    --gold-glow: 40 90% 65%;
+    --romantic-gradient: linear-gradient(135deg, hsl(340, 30%, 6%) 0%, hsl(350, 40%, 12%) 50%, hsl(340, 30%, 6%) 100%);
+    --heart-red: 0 85% 50%;
+    --heart-pink: 330 80% 65%;
+
+    --font-romantic: 'Great Vibes', cursive;
+    --font-elegant: 'Cormorant Garamond', serif;
+
+    --shadow-rose-glow: 0 0 30px hsl(350 80% 55% / 0.4);
+    --shadow-gold-glow: 0 0 20px hsl(35 80% 55% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-elegant);
+    overflow-x: hidden;
+  }
+}
+
+/* 3D Heart styles */
+.heart-3d {
+  position: fixed;
+  font-size: 24px;
+  animation: float-heart linear forwards;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 8px hsl(var(--heart-pink) / 0.6));
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(100vh) rotateX(0deg) rotateY(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) rotateX(360deg) rotateY(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Heartbeat pulse */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+/* Rose bloom */
+@keyframes bloom {
+  0% {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  50% {
+    filter: blur(2px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Text reveal */
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Photo entrance */
+@keyframes photo-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotateY(20deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+/* Glow pulse for button */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--rose) / 0.4), 0 0 40px hsl(var(--rose) / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--rose) / 0.6), 0 0 60px hsl(var(--rose) / 0.3), 0 0 80px hsl(var(--rose) / 0.1);
+  }
+}
+
+/* Sparkle */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Soft breathing glow for memories */
+@keyframes soft-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--rose) / 0.3), 0 0 40px hsl(var(--rose-deep) / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--rose) / 0.5), 0 0 60px hsl(var(--rose-deep) / 0.2);
+  }
+}
+
+/* Fade section in */
+@keyframes fade-section-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
